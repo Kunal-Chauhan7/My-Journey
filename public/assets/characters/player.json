@@ -1,0 +1,21 @@
+{
+  "frames": {
+    "idle_0": {
+      "frame": {
+        "x": 19,
+        "y": 267,
+        "w": 78,
+        "h": 169
+      }
+    }
+  },
+  "meta": {
+    "image": "player.webp",
+    "format": "RGBA8888",
+    "size": {
+      "w": 2048,
+      "h": 682
+    },
+    "scale": "1"
+  }
+}

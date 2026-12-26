@@ -1,27 +1,44 @@
-import type { Journey } from '../data/journey';
 import Phaser from "phaser";
+import type { Journey } from "../data/journey";
+
 class JourneyChapter extends Phaser.GameObjects.Container {
-	
-	private chapterData : Journey;
-	constructor(scene: Phaser.Scene, x: number, y: number, chapterData:Journey) {
-		super(scene, x, y);
-		this.chapterData = chapterData;
-		scene.add.existing(this);
+  private chapterData: Journey;
 
-		const background = scene.add.rectangle(0,0,220,100,0x333333);
+  constructor(
+    scene: Phaser.Scene,
+    x: number,
+    y: number,
+    chapterData: Journey
+  ) {
+    super(scene, x, y);
 
-		const title = scene.add.text(-100,-15,chapterData.title,{
-			fontSize: "16px",
-  		color: "#ffffff"
-		});
-		const period = scene.add.text(-100,10,chapterData.period,{
-			fontSize: "14px",
-			color: "#ffffff"
-		});
+    this.chapterData = chapterData;
 
-		this.add([background,title,period]);
+    const background = scene.add.rectangle(
+      0, 0, 220, 100, 0x654321
+    );
 
-	}
+    const title = scene.add.text(
+      0, -15, chapterData.title,
+      {
+        fontSize: "16px",
+        color: "#ffffff",
+        align: "center"
+      }
+    ).setOrigin(0.5);
+
+    const period = scene.add.text(
+      0, 20, chapterData.period,
+      {
+        fontSize: "14px",
+        color: "#ffffff"
+      }
+    ).setOrigin(0.5);
+
+    this.add([background, title, period]);
+
+    scene.add.existing(this);
+  }
 }
 
 export default JourneyChapter;
