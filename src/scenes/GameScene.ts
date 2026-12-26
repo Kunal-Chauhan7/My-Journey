@@ -39,8 +39,12 @@ class GameScene extends Phaser.Scene {
 
     this.createBackground();
     this.createPlayerFrames();
+    this.createPropFrames();
+    this.createTerrainFrames();
     this.createAnimations();
     this.createWorld();
+    this.createEnvironmentProps();
+    this.createGroundDecorations();
     this.createPlayer();
     this.createCollisions();
     this.createUI();
@@ -144,14 +148,27 @@ class GameScene extends Phaser.Scene {
   }
 
   private createWorld() {
-    this.ground = this.add.rectangle(
+    const terrain = this.add.tileSprite(
       1000,
-      570,
+      550,
       2000,
-      60,
-      0x397d3b
+      100,
+      "terrain",
+      "ground-tile"
     );
 
+    terrain.setTileScale(0.9, 0.9);
+    terrain.setDepth(0);
+
+    this.ground = this.add.rectangle(
+      1000,
+      550,
+      2000,
+      100,
+      0x000000
+    );
+
+    this.ground.setVisible(false);
     this.physics.add.existing(this.ground, true);
 
     this.platforms = [
@@ -210,6 +227,98 @@ class GameScene extends Phaser.Scene {
         chapterData
       );
     });
+  }
+
+
+  private createEnvironmentProps(): void {
+    const tree1 = this.add.image(750, 540, "props", "tree-1");
+    tree1.setOrigin(0.5, 1);
+    tree1.setScale(0.65);
+    tree1.setDepth(1);
+
+    const tree2 = this.add.image(1250, 540, "props", "tree-2");
+    tree2.setOrigin(0.5, 1);
+    tree2.setScale(0.55);
+    tree2.setDepth(1);
+
+    const tree3 = this.add.image(1750, 540, "props", "tree-6");
+    tree3.setOrigin(0.5, 1);
+    tree3.setScale(0.55);
+    tree3.setDepth(1);
+  }
+
+  private createPropFrames(): void {
+    const texture = this.textures.get("props");
+
+    const decorations = [
+      { name: "tree-1", x: 11, y: 12, w: 273, h: 266 },
+      { name: "tree-2", x: 300, y: 10, w: 319, h: 269 },
+      { name: "tree-3", x: 633, y: 9, w: 246, h: 276 },
+      { name: "tree-4", x: 892, y: 9, w: 255, h: 279 },
+      { name: "tree-5", x: 1155, y: 30, w: 206, h: 258 },
+      { name: "tree-6", x: 1369, y: 17, w: 164, h: 288 },
+      
+
+      { name: "flowers-white", x: 5, y: 450, w: 105, h: 100 },
+      { name: "flowers-yellow", x: 115, y: 450, w: 110, h: 100 },
+      { name: "flowers-pink", x: 225, y: 450, w: 110, h: 100 },
+      { name: "flowers-purple", x: 340, y: 450, w: 110, h: 100 },
+      { name: "flowers-blue", x: 455, y: 450, w: 100, h: 100 }
+    ];
+
+    decorations.forEach(decoration => {
+      if (!texture.has(decoration.name)) {
+        texture.add(
+          decoration.name,
+          0,
+          decoration.x,
+          decoration.y,
+          decoration.w,
+          decoration.h
+        );
+      }
+    });
+
+  }
+
+  private createGroundDecorations(): void {
+    const decorations = [
+      { key: "bush-1", x: 450, scale: 0.6 },
+      { key: "bush-2", x: 850, scale: 0.6 },
+      { key: "bush-3", x: 1450, scale: 0.6 },
+
+      { key: "flowers-white", x: 250, scale: 0.55 },
+      { key: "flowers-yellow", x: 600, scale: 0.55 },
+      { key: "flowers-pink", x: 1050, scale: 0.55 },
+      { key: "flowers-purple", x: 1600, scale: 0.55 }
+    ];
+
+    decorations.forEach(prop => {
+      const image = this.add.image(
+        prop.x,
+        570,
+        "props",
+        prop.key
+      );
+
+      image.setOrigin(0.5, 1);
+      image.setScale(prop.scale);
+      image.setDepth(1);
+    });
+  }
+
+
+  private createTerrainFrames(): void {
+    const texture = this.textures.get("terrain");
+
+    if (!texture.has("ground-tile")) {
+      texture.add(
+        "ground-tile",
+        0,
+        20, 300,
+        125, 105
+      );
+    }
   }
 
   update() {

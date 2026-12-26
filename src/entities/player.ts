@@ -24,6 +24,8 @@ class Player extends Phaser.Physics.Arcade.Sprite {
 
     this.setScale(0.5);
 
+    this.setDepth(2);
+
     this.play("player-idle");
   }
 
@@ -32,7 +34,6 @@ class Player extends Phaser.Physics.Arcade.Sprite {
 
     body.setVelocityX(0);
 
-    // Horizontal movement
     if (this.cursor.left.isDown) {
       body.setVelocityX(-200);
       this.setFlipX(true);
@@ -42,7 +43,6 @@ class Player extends Phaser.Physics.Arcade.Sprite {
       this.setFlipX(false);
     }
 
-    // Jump
     if (
       Phaser.Input.Keyboard.JustDown(this.cursor.up) &&
       body.onFloor()
@@ -50,7 +50,6 @@ class Player extends Phaser.Physics.Arcade.Sprite {
       body.setVelocityY(-450);
     }
 
-    // Animation selection
     if (!body.onFloor()) {
       this.play("player-jump", true);
     }
