@@ -26,6 +26,11 @@ class GameScene extends Phaser.Scene {
   private checkpointText!: Phaser.GameObjects.Text;
   private helpText!: Phaser.GameObjects.Text;
   private soundButton!: Phaser.GameObjects.Text;
+  private cheatForm!: HTMLFormElement;
+  private cheatInputElement!: HTMLInputElement;
+  private cheatStatus!: HTMLElement;
+  private cheatEffectElement!: HTMLDivElement;
+  private cheatEffectTimeout?: number;
   private profileLinks: Phaser.GameObjects.Text[] = [];
   private touchControlItems: Array<{
     background: Phaser.GameObjects.Arc;
@@ -49,6 +54,12 @@ class GameScene extends Phaser.Scene {
   private collectedCount = 0;
   private checkpointX = 100;
   private nextCheckpoint = 0;
+  private readonly cheatCodes: Record<string, () => void> = {
+    kanu: () => this.createCheatHeart(0xff5c8a, 0xffc1d6),
+    rekha: () => this.createCheatHeart(0xe32636, 0xffb3b3),
+    pardeep: () => this.createCheatEmoji("💪"),
+    kuhu: () => this.createCheatEmoji("😘")
+  };
   private touchControls = { left: false, right: false, jump: false };
   private audioContext?: AudioContext;
   private musicEnabled = true;
@@ -447,6 +458,8 @@ class GameScene extends Phaser.Scene {
   }
 
   private createUI(): void {
+    this.scale.canvas.tabIndex = 0;
+
     this.titleText = this.add.text(22, 18, "MY DEVELOPER JOURNEY", {
       fontSize: "20px",
       color: "#ffffff",
@@ -504,7 +517,63 @@ class GameScene extends Phaser.Scene {
       padding: { x: 7, y: 5 }
       }
     ).setOrigin(1, 0).setScrollFactor(0).setDepth(20);
+
+    const cheatForm = document.getElementById("cheat-form");
+    const cheatInput = document.getElementById("cheat-input");
+    const cheatStatus = document.getElementById("cheat-status");
+    if (
+      !(cheatForm instanceof HTMLFormElement) ||
+      !(cheatInput instanceof HTMLInputElement) ||
+      !cheatStatus
+    ) {
+      throw new Error("The cheat-code form is missing from the game page.");
+    }
+
+    this.cheatForm = cheatForm;
+    this.cheatInputElement = cheatInput;
+    this.cheatStatus = cheatStatus;
+    this.cheatForm.addEventListener("submit", this.handleCheatSubmit);
+    this.cheatForm.addEventListener("keydown", this.handleCheatFormKeydown);
+
+    const cheatEffect = document.createElement("div");
+    cheatEffect.id = "cheat-effect";
+    cheatEffect.setAttribute("aria-hidden", "true");
+    document.body.append(cheatEffect);
+    this.cheatEffectElement = cheatEffect;
   }
+
+  private handleCheatFormKeydown = (event: KeyboardEvent): void => {
+    if (event.target === this.cheatInputElement) {
+      event.stopPropagation();
+    }
+  };
+
+  private handleCheatSubmit = (event: SubmitEvent): void => {
+    event.preventDefault();
+    const code = this.cheatInputElement.value.trim().toLowerCase();
+    const effect = this.cheatCodes[code];
+    this.cheatInputElement.value = "";
+    this.scale.canvas.focus();
+
+    if (!effect) {
+      this.cheatStatus.textContent = "Code not recognized";
+      return;
+    }
+
+    if (!this.started || this.completed || this.detailOverlay) {
+      this.cheatStatus.textContent = "Start the game to use this code";
+      return;
+    }
+
+    const emoji = {
+      kanu: "❤️",
+      rekha: "❤️",
+      pardeep: "💪",
+      kuhu: "😘"
+    }[code];
+    this.cheatStatus.textContent = `${code} activated! ${emoji}`;
+    effect();
+  };
 
   private handleResize(): void {
     const width = this.scale.width;
@@ -953,6 +1022,13 @@ class GameScene extends Phaser.Scene {
     keyboard?.off("keydown-ESC", this.handleCloseKey, this);
     keyboard?.off("keydown-ENTER", this.handleStartKey, this);
     keyboard?.off("keydown-SPACE", this.handleStartKey, this);
+    this.cheatForm?.removeEventListener("submit", this.handleCheatSubmit);
+    this.cheatForm?.removeEventListener("keydown", this.handleCheatFormKeydown);
+    if (this.cheatEffectTimeout !== undefined) {
+      window.clearTimeout(this.cheatEffectTimeout);
+      this.cheatEffectTimeout = undefined;
+    }
+    this.cheatEffectElement?.remove();
 
     this.backgroundMusic?.stop();
     this.backgroundMusic?.destroy();
@@ -1203,6 +1279,43 @@ class GameScene extends Phaser.Scene {
     keyboard.on("keydown-ESC", this.handleCloseKey, this);
     keyboard.on("keydown-ENTER", this.handleStartKey, this);
     keyboard.on("keydown-SPACE", this.handleStartKey, this);
+  }
+
+  private createCheatHeart(color: number, tint: number): void {
+    this.player.setTint(tint);
+    this.time.delayedCall(3000, () => this.player.clearTint());
+
+    const colorHex = `#${color.toString(16).padStart(6, "0")}`;
+    this.showCheatEmoji("♥", colorHex);
+  }
+
+  private createCheatEmoji(emoji: string): void {
+    this.showCheatEmoji(emoji);
+  }
+
+  private showCheatEmoji(emoji: string, color?: string): void {
+    const canvasBounds = this.scale.canvas.getBoundingClientRect();
+    const camera = this.cameras.main;
+    const screenX = this.player.x - camera.scrollX + camera.x;
+    const screenY = this.scale.height * 0.68;
+
+    this.cheatEffectElement.textContent = emoji;
+    this.cheatEffectElement.style.left =
+      `${canvasBounds.left + screenX * canvasBounds.width / this.scale.width}px`;
+    this.cheatEffectElement.style.top =
+      `${canvasBounds.top + screenY * canvasBounds.height / this.scale.height}px`;
+    this.cheatEffectElement.style.color = color || "";
+    this.cheatEffectElement.classList.remove("is-visible");
+    void this.cheatEffectElement.offsetWidth;
+    this.cheatEffectElement.classList.add("is-visible");
+
+    if (this.cheatEffectTimeout !== undefined) {
+      window.clearTimeout(this.cheatEffectTimeout);
+    }
+    this.cheatEffectTimeout = window.setTimeout(() => {
+      this.cheatEffectElement?.classList.remove("is-visible");
+      this.cheatEffectTimeout = undefined;
+    }, 8000);
   }
 
   private createStartScreen(): void {

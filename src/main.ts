@@ -1,6 +1,10 @@
 import Phaser from "phaser";
 import GameScene from "./scenes/GameScene";
 
+document.getElementById("cheat-form")?.addEventListener("submit", event => {
+  event.preventDefault();
+});
+
 const config: Phaser.Types.Core.GameConfig = {
   type: Phaser.AUTO,
   parent: "app",

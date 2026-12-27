@@ -32,6 +32,65 @@
         image-rendering: pixelated;
         touch-action: none;
       }
+      #cheat-form {
+        position: fixed;
+        z-index: 5;
+        top: 12px;
+        left: 50%;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        padding: 6px;
+        transform: translateX(-50%);
+        border: 1px solid #a8e0a0;
+        border-radius: 6px;
+        background: rgba(23, 58, 66, 0.94);
+        color: #e5f1e8;
+        font: 12px system-ui, sans-serif;
+      }
+      #cheat-input {
+        width: 112px;
+        min-width: 0;
+        padding: 5px 7px;
+        border: 1px solid #6f9c84;
+        border-radius: 4px;
+        background: #102b3a;
+        color: #fff;
+        font: inherit;
+      }
+      #cheat-input::placeholder { color: #b7cfc4; }
+      #cheat-form button {
+        padding: 5px 8px;
+        border: 0;
+        border-radius: 4px;
+        background: #a8e0a0;
+        color: #102b3a;
+        font: 600 12px system-ui, sans-serif;
+        cursor: pointer;
+      }
+      #cheat-status {
+        position: absolute;
+        top: 100%;
+        left: 50%;
+        margin-top: 3px;
+        transform: translateX(-50%);
+        white-space: nowrap;
+        text-shadow: 0 1px 3px #102b3a;
+      }
+      #cheat-effect {
+        position: fixed;
+        z-index: 20;
+        pointer-events: none;
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.65);
+        font: 700 56px/1 "Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", Arial, sans-serif;
+        text-shadow: 0 2px 6px #102b3a;
+        transition: opacity 0.25s linear, transform 0.5s ease-out;
+      }
+      #cheat-effect.is-visible {
+        opacity: 1;
+        transform: translate(-50%, -100%) scale(1.15);
+      }
       #rotate-hint {
         position: fixed;
         inset: 0;
@@ -47,10 +106,19 @@
       @media (orientation: portrait) {
         #rotate-hint { display: grid; }
       }
+      @media (max-width: 600px) {
+        #cheat-form { top: 116px; }
+      }
     </style>
   </head>
   <body>
     <div id="app"></div>
+    <form id="cheat-form" autocomplete="off">
+      <label for="cheat-input">Secret</label>
+      <input id="cheat-input" name="cheat" type="text" maxlength="16" placeholder="Enter code" aria-label="Cheat code" />
+      <button type="submit">Use</button>
+      <span id="cheat-status" role="status" aria-live="polite"></span>
+    </form>
     <div id="rotate-hint">Rotate your device to landscape for the best journey.</div>
     <script type="module" src="/src/main.ts"></script>
   </body>
