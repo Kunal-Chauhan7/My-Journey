@@ -3,9 +3,16 @@ import GameScene from "./scenes/GameScene";
 
 const config: Phaser.Types.Core.GameConfig = {
   type: Phaser.AUTO,
+  parent: "app",
   width: 800,
   height: 600,
   backgroundColor: "#87CEEB",
+  pixelArt: true,
+  roundPixels: true,
+  scale: {
+    mode: Phaser.Scale.EXPAND,
+    autoCenter: Phaser.Scale.CENTER_BOTH
+  },
   physics: {
     default: "arcade",
     arcade: {

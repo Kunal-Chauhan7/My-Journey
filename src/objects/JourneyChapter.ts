@@ -15,30 +15,43 @@ class JourneyChapter extends Phaser.GameObjects.Container {
     this.chapterData = chapterData;
 
     const background = scene.add.rectangle(
-      0, 0, 220, 100, 0x654321
+      0, 0, 140, 68, 0x654321
     );
+    background.setStrokeStyle(4, 0xc28a42);
+    background.setInteractive({ useHandCursor: true });
+    background.on("pointerdown", () => {
+      scene.events.emit("journey-interact", this.chapterData);
+    });
 
     const title = scene.add.text(
-      0, -15, chapterData.title,
+      0, -16, chapterData.title,
       {
-        fontSize: "16px",
+        fontSize: "12px",
         color: "#ffffff",
-        align: "center"
+        align: "center",
+        lineSpacing: 0,
+        wordWrap: { width: 124 }
       }
     ).setOrigin(0.5);
 
     const period = scene.add.text(
-      0, 20, chapterData.period,
+      0, 17, chapterData.period,
       {
-        fontSize: "14px",
-        color: "#ffffff"
+        fontSize: "11px",
+        color: "#ffffff",
+        align: "center",
+        lineSpacing: 0,
+        wordWrap: { width: 124 }
       }
     ).setOrigin(0.5);
 
     this.add([background, title, period]);
+    this.setSize(140, 68);
+    this.setDepth(1.5);
 
     scene.add.existing(this);
   }
+
 }
 
 export default JourneyChapter;

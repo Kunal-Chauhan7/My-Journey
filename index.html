@@ -2,12 +2,56 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>my-journey</title>
+    <meta name="theme-color" content="#12354a" />
+    <meta name="description" content="Explore Kunal's education and software engineering journey in a playable pixel-art world." />
+    <title>My Developer Journey</title>
+    <style>
+      * { box-sizing: border-box; }
+      html, body, #app {
+        width: 100%;
+        margin: 0;
+      }
+      html, body, #app { height: 100vh; }
+      @supports (height: 100dvh) {
+        html, body, #app { height: 100dvh; }
+      }
+      body {
+        overflow: hidden;
+        background: #102b3a;
+      }
+      #app {
+        position: fixed;
+        inset: 0;
+        overflow: hidden;
+      }
+      canvas {
+        display: block;
+        width: 100%;
+        height: 100%;
+        image-rendering: pixelated;
+        touch-action: none;
+      }
+      #rotate-hint {
+        position: fixed;
+        inset: 0;
+        z-index: 10;
+        display: none;
+        place-items: center;
+        padding: 32px;
+        color: #e5f1e8;
+        background: rgba(16, 43, 58, 0.94);
+        font: 600 20px/1.5 system-ui, sans-serif;
+        text-align: center;
+      }
+      @media (orientation: portrait) {
+        #rotate-hint { display: grid; }
+      }
+    </style>
   </head>
   <body>
     <div id="app"></div>
+    <div id="rotate-hint">Rotate your device to landscape for the best journey.</div>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>

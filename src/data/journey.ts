@@ -3,9 +3,40 @@ export type Journey = {
   period: string;
   description: string;
   technologies: string[];
+  highlights: string[];
 };
 
 const journeyData: Journey[] = [
+  {
+    title: "Bhiwani",
+    period: "2003",
+    description: "My birthplace and the place where my journey began.",
+    technologies: [],
+    highlights: [
+      "Born on 1 June 2003 in Bhiwani.",
+      "Father: Pardeep Kumar Chauhan.",
+      "Mother: Rekha Devi."
+    ]
+  },
+  {
+    title: "10th Grade",
+    period: "2019",
+    description: "The beginning of my education journey and academic foundations.",
+    technologies: [],
+    highlights: [
+      "Completed 10th grade in 2019."
+    ]
+  },
+  {
+    title: "12th Grade",
+    period: "2021",
+    description: "Completed 12th grade before beginning a degree in Computer Science and Engineering.",
+    technologies: [],
+    highlights: [
+      "Completed 12th grade in 2021.",
+      "Progressed to a BE in Computer Science and Engineering."
+    ]
+  },
   {
     title: "Chandigarh University",
     period: "2021 - 2025",
@@ -18,6 +49,10 @@ const journeyData: Journey[] = [
       "React.js",
       "IoT",
       "AI/ML"
+    ],
+    highlights: [
+      "Completed a BE in Computer Science and Engineering.",
+      "Built foundations in programming, web development, IoT, and AI/ML."
     ]
   },
   {
@@ -31,6 +66,10 @@ const journeyData: Journey[] = [
       "React.js",
       "Node.js",
       "Next.js"
+    ],
+    highlights: [
+      "Completed a software development internship.",
+      "Built web applications with the MERN stack and Next.js."
     ]
   },
   {
@@ -42,13 +81,18 @@ const journeyData: Journey[] = [
       "Java",
       "JSP",
       "Servlets"
+    ],
+    highlights: [
+      "Worked as a Programmer Analyst Trainee.",
+      "Implemented authentication, session handling, and access control.",
+      "Integrated backend logic with frontend application flows."
     ]
   },
   {
     title: "PlanetSpark",
     period: "July 2025 - Present",
     description:
-      "Working as a Software Engineer on Galaxy, a Ruby on Rails platform powering CRM, payments, enrolments and teacher workflows. Integrated XPay and PayGlocal payment gateways with asynchronous payment-link generation, signed webhooks, HMAC verification and idempotency. Improved transactional reliability using PostgreSQL transactions and validation. Built concurrency-safe teacher lead engagement using row-level locking and lease-based ownership. Developed a biometric attendance pipeline connecting a Python edge agent to Rails ingestion APIs, with deduplication, retries, recovery and Sentry debugging.",
+      "Building Galaxy, a Ruby on Rails platform for CRM, payments, enrolments, and teacher workflows.",
     technologies: [
       "Ruby on Rails",
       "PostgreSQL",
@@ -57,6 +101,12 @@ const journeyData: Journey[] = [
       "REST APIs",
       "HMAC",
       "Sentry"
+    ],
+    highlights: [
+      "Integrated XPay and PayGlocal with asynchronous payment links, signed webhooks, HMAC verification, and idempotency.",
+      "Improved payment reliability with PostgreSQL transactions, validation, and row-level locking.",
+      "Built biometric attendance ingestion from a Python edge agent with deduplication, retries, and recovery.",
+      "Used Sentry monitoring to investigate and recover from errors."
     ]
   }
 ];

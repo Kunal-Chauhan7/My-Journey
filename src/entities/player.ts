@@ -2,6 +2,10 @@ import Phaser from "phaser";
 
 class Player extends Phaser.Physics.Arcade.Sprite {
   private cursor!: Phaser.Types.Input.Keyboard.CursorKeys;
+  private touchLeft = false;
+  private touchRight = false;
+  private touchJump = false;
+  private touchJumpWasDown = false;
 
   constructor(scene: Phaser.Scene, x: number, y: number) {
     super(scene, x, y, "player-sheet", "idle-0");
@@ -24,7 +28,7 @@ class Player extends Phaser.Physics.Arcade.Sprite {
 
     this.setScale(0.5);
 
-    this.setDepth(2);
+    this.setDepth(3);
 
     this.play("player-idle");
   }
@@ -34,21 +38,23 @@ class Player extends Phaser.Physics.Arcade.Sprite {
 
     body.setVelocityX(0);
 
-    if (this.cursor.left.isDown) {
+    if (this.cursor.left.isDown || this.touchLeft) {
       body.setVelocityX(-200);
       this.setFlipX(true);
-    } 
-    else if (this.cursor.right.isDown) {
+    } else if (this.cursor.right.isDown || this.touchRight) {
       body.setVelocityX(200);
       this.setFlipX(false);
     }
 
+    const touchJumpPressed = this.touchJump && !this.touchJumpWasDown;
     if (
-      Phaser.Input.Keyboard.JustDown(this.cursor.up) &&
+      (Phaser.Input.Keyboard.JustDown(this.cursor.up) || touchJumpPressed) &&
       body.onFloor()
     ) {
       body.setVelocityY(-450);
+      this.scene.events.emit("player-jump");
     }
+    this.touchJumpWasDown = this.touchJump;
 
     if (!body.onFloor()) {
       this.play("player-jump", true);
@@ -59,6 +65,12 @@ class Player extends Phaser.Physics.Arcade.Sprite {
     else {
       this.play("player-idle", true);
     }
+  }
+
+  setTouchControls(left: boolean, right: boolean, jump: boolean): void {
+    this.touchLeft = left;
+    this.touchRight = right;
+    this.touchJump = jump;
   }
 }
 
